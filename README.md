@@ -1,3 +1,43 @@
+# Agentic Desktop Assistant
+
+Web UI (Next.js) that connects to a local Desktop Connector via WebSocket on `ws://localhost:3323`. The connector exposes a small set of safe desktop APIs (OS info, list directories, read/write text files). Deployed easily on Vercel; the connector runs locally on your computer.
+
+## Quickstart
+
+1) Install and run the connector locally:
+
+```bash
+npm --prefix connector install
+node connector/index.js
+```
+
+2) Run the web app locally:
+
+```bash
+npm install
+npm run dev
+```
+
+Open http://localhost:3000 — the page will automatically attempt to connect to the local connector at `ws://localhost:3323`.
+
+## Commands supported
+
+- getOSInfo
+- listDir { path }
+- readTextFile { path }
+- writeTextFile { path, content }
+- echo { text }
+
+Use the sample buttons or type commands in Persian (e.g. “پوشه ‎/tmp را لیست کن”). A lightweight interpreter turns them into actions.
+
+## Deploy to Vercel
+
+```bash
+vercel deploy --prod --yes --token $VERCEL_TOKEN --name agentic-bb636939
+```
+
+After deployment, the site runs at `https://agentic-bb636939.vercel.app`. The connector must still run locally for desktop access.
+
 # AI-Generated Project
 
 This project was automatically generated using AI-powered code generation tools.
